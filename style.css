@@ -1,0 +1,161 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(160deg, #ffe6f0 0%, #e6f0ff 100%);
+  min-height: 100vh;
+  color: #4a3b45;
+  overflow-x: hidden;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.screen.active { display: flex; }
+
+h1 { font-size: 2rem; margin-bottom: 12px; color: #d16a8a; }
+h2 { font-size: 1.5rem; margin-bottom: 12px; color: #d16a8a; }
+
+.subtitle {
+  font-size: 1rem;
+  color: #8a7a85;
+  margin-bottom: 24px;
+  max-width: 320px;
+}
+
+.btn {
+  background: #ff9ebb;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 158, 187, 0.4);
+  transition: transform 0.15s;
+}
+.btn:active { transform: scale(0.96); }
+
+/* Животные */
+.animals {
+  font-size: 3rem;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.animal { animation: bounce 2s infinite ease-in-out; }
+.bunny { animation-delay: 0.5s; }
+.heart { font-size: 2rem; animation: pulse 1.5s infinite; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Игра */
+#game-area {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  touch-action: none;
+}
+#bunny {
+  position: absolute;
+  font-size: 2.5rem;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: left 0.1s;
+}
+#star {
+  position: absolute;
+  font-size: 2rem;
+  top: -40px;
+  left: 50%;
+  transition: top 2s linear;
+}
+#game-score { font-size: 1rem; color: #8a7a85; }
+
+/* Капсула */
+#messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 16px;
+}
+.message-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.15s;
+}
+.message-card:active { transform: scale(0.98); }
+.message-card.locked { opacity: 0.5; cursor: not-allowed; }
+.message-card .emoji { font-size: 1.5rem; }
+.message-card .label { font-size: 0.95rem; text-align: left; }
+
+/* Просмотр послания */
+#message-content {
+  background: white;
+  border-radius: 24px;
+  padding: 32px 24px;
+  max-width: 340px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+#message-emoji { font-size: 3rem; margin-bottom: 16px; }
+#message-text { font-size: 1.1rem; line-height: 1.6; color: #4a3b45; }
+
+.btn-back {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #d16a8a;
+  cursor: pointer;
+}
+
+/* Снег */
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  font-size: 1rem;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}

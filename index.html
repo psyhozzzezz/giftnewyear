@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffb6c1">
+  <title>Капсула судьбы</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <div id="snow"></div>
+
+  <!-- Экран 1: приветствие -->
+  <section id="screen-welcome" class="screen active">
+    <div class="animals">
+      <span class="animal cat">🐱</span>
+      <span class="heart">❤️</span>
+      <span class="animal bunny">🐰</span>
+    </div>
+    <h1>Капсула судьбы</h1>
+    <p class="subtitle">Нас свела случайность. А это — знаки судьбы на каждый день.</p>
+    <button id="btn-start" class="btn">Открыть капсулу</button>
+  </section>
+
+  <!-- Экран 2: мини-игра -->
+  <section id="screen-game" class="screen">
+    <h2>Поймай звёздочку</h2>
+    <p class="subtitle">Помоги кролику поймать звезду — она откроет первое послание.</p>
+    <div id="game-area">
+      <div id="bunny">🐰</div>
+      <div id="star">⭐</div>
+    </div>
+    <p id="game-score">Поймано: 0 / 3</p>
+  </section>
+
+  <!-- Экран 3: капсула -->
+  <section id="screen-capsule" class="screen">
+    <h2>Твои послания</h2>
+    <p class="subtitle">Открывай по одному. Судьба не торопится.</p>
+    <div id="messages-list"></div>
+  </section>
+
+  <!-- Экран 4: просмотр послания -->
+  <section id="screen-message" class="screen">
+    <button id="btn-back" class="btn-back">← Назад</button>
+    <div id="message-content">
+      <div id="message-emoji">💌</div>
+      <p id="message-text"></p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

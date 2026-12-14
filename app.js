@@ -1,8 +1,4 @@
 // ===== ДАННЫЕ =====
-// 20 недель: с 1 января до 17 мая 2027.
-// startDate — дата, с которой послание открывается.
-// Тексты можешь менять, даты и id не трогай.
-
 const MESSAGES = [
   { id: 1,  emoji: "🎄", label: "Неделя 1 · Новый год",   startDate: "2027-01-01", text: "С Новым годом! Пусть этот год начнётся с тепла и улыбки. Я рад, что ты есть." },
   { id: 2,  emoji: "❄️", label: "Неделя 2 · Зима",        startDate: "2027-01-04", text: "Зима — время уюта. Надеюсь, ты согреваешься чем-то вкусным и не грустишь." },
@@ -26,7 +22,7 @@ const MESSAGES = [
   { id: 20, emoji: "🎂", label: "Неделя 20 · Твой день",   startDate: "2027-05-17", text: "Эта неделя — твоя. С наступающим днём рождения! Ты — самое тёплое, что случилось со мной." },
 ];
 
-const STORAGE_KEY = "capsule_opened_v3";
+const STORAGE_KEY = "capsule_opened_v4";
 let openedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let gameScore = 0;
 const GAME_TARGET = 3;
@@ -67,10 +63,8 @@ function createSnow() {
 
 // ===== СТАРТ =====
 document.getElementById("btn-start").addEventListener("click", () => {
-  if (openedIds.length === 0 && !isAvailable(MESSAGES[0])) {
-    renderCapsule();
-    showScreen("screen-capsule");
-  } else if (openedIds.length === 0) {
+  const firstOpened = openedIds.includes(MESSAGES[0].id);
+  if (isAvailable(MESSAGES[0]) && !firstOpened) {
     startGame();
   } else {
     renderCapsule();
